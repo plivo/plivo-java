@@ -10,6 +10,7 @@ import com.plivo.api.models.brand.Brand;
 public class BrandLister extends MessagingBrandLister<Brand> {
   private Integer limit;
   private Integer offset;
+  private String authplusStatus;
 
   public BrandLister limit(Integer limit) {
     this.limit = limit;
@@ -21,6 +22,19 @@ public class BrandLister extends MessagingBrandLister<Brand> {
     this.offset = offset;
     return this;
 
+  }
+
+  public String authplusStatus() {
+    return this.authplusStatus;
+  }
+
+  /**
+   * @param authplusStatus Only list brands with this Auth+ status. Separate several with commas, e.g.
+   *                       "REQUIRED,FAILED".
+   */
+  public BrandLister authplusStatus(String authplusStatus) {
+    this.authplusStatus = authplusStatus;
+    return this;
   }
 
   @Override

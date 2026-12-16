@@ -18,6 +18,8 @@ public class BrandResponse extends BaseResource {
     private String createdAt;
     private AuthorizedContact authorizedContact;
     private List<TCRErrorDetail> declinedReasons;
+    private String authplusStatus;
+    private String businessContactEmail;
 
   /**
      * @return String return the getBrandID
@@ -98,6 +100,17 @@ public class BrandResponse extends BaseResource {
     public List<TCRErrorDetail> getDeclinedReasons() {
         return declinedReasons;
     }  
+
+    /**
+     * @return The brand's Auth+ status, or null if the API didn't return one.
+     */
+    public String getAuthplusStatus() {
+        return authplusStatus;
+    }
+
+    public String getBusinessContactEmail() {
+        return businessContactEmail;
+    }
 
     @Override                                      
     public String getId() {                        

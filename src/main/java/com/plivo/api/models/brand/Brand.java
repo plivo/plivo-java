@@ -19,6 +19,8 @@ public class Brand extends BaseResource {
   private BrandResponse brand;
   private String createdAt;
   private List<TCRErrorDetail> declinedReasons;
+  private String authplusStatus;
+  private String businessContactEmail;
 
   public static BrandCreator creator(String brandAlias,String profileUUID,String brandType,Boolean secondaryVetting,String url,String method) {
     return new BrandCreator(brandAlias,profileUUID,brandType,secondaryVetting,url,method);
@@ -38,6 +40,26 @@ public class Brand extends BaseResource {
 
   public static BrandDeleter deleter(String id) {
     return new BrandDeleter(id);
+  }
+
+  /**
+   * Start Auth+ for a brand: the business contact email gets a PIN to verify. Without
+   * businessContactEmail, the email on the brand's profile is used.
+   *
+   * <p>Charged when accepted. If the call times out or returns a 500, check
+   * {@code Brand.getter(id).get().getBrand().getAuthplusStatus()} before calling again: Auth+ may
+   * have started.
+   */
+  public static BrandAuthplusTrigger authplusTrigger(String id) {
+    return new BrandAuthplusTrigger(id);
+  }
+
+  /**
+   * Resend the Auth+ PIN email while Auth+ is in progress. The previous PIN stops working. Free, and
+   * allowed an hour after the last PIN email.
+   */
+  public static BrandAuthplusResender authplusResender(String id) {
+    return new BrandAuthplusResender(id);
   }
 
   /**
@@ -126,6 +148,18 @@ public class Brand extends BaseResource {
   public List<TCRErrorDetail> getDeclinedReasons() {
       return declinedReasons;
   }  
+
+  /**
+   * @return The brand's Auth+ status in a List response, or null if the API didn't return one. In a
+   * Get response, read it from getBrand().
+   */
+  public String getAuthplusStatus() {
+    return authplusStatus;
+  }
+
+  public String getBusinessContactEmail() {
+    return businessContactEmail;
+  }
 
   public BrandResponse getBrand() {
     return brand;                               

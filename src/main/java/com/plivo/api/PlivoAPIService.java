@@ -35,6 +35,8 @@ import com.plivo.api.models.powerpack.*;
 import com.plivo.api.models.pricing.Pricing;
 import com.plivo.api.models.recording.Recording;
 import com.plivo.api.models.brand.Brand;
+import com.plivo.api.models.brand.BrandAuthplusResponse;
+import com.plivo.api.models.brand.BrandAuthplusTrigger;
 import com.plivo.api.models.brand.BrandCreateResponse;
 import com.plivo.api.models.brand.BrandCreator;
 import com.plivo.api.models.brand.BrandUsecase;
@@ -271,6 +273,14 @@ public interface PlivoAPIService {
 
   @GET("Account/{authId}/10dlc/Brand/{id}/usecases/")
   Call<BrandUsecase> brandUsecaseGet(@Path("authId") String authId, @Path("id") String brandId);
+
+  @POST("Account/{authId}/10dlc/Brand/{id}/authplus/")
+  Call<BrandAuthplusResponse> brandAuthplusTrigger(@Path("authId") String authId, @Path("id") String brandId,
+                                                   @Body BrandAuthplusTrigger authplusTrigger);
+
+  @Headers("Content-Type: application/json")
+  @POST("Account/{authId}/10dlc/Brand/{id}/authplus/resend/")
+  Call<BaseResponse> brandAuthplusResend(@Path("authId") String authId, @Path("id") String brandId);
 
   @POST("Account/{authId}/10dlc/Campaign/")
   Call<CampaignCreateResponse> createCampaign(@Path("authId") String authId,
