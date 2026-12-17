@@ -1,5 +1,11 @@
 # Change Log
 
+## [5.52.0](https://github.com/plivo/plivo-java/tree/v5.52.0) (2026-12-17)
+**Feature - Auth+ for 10DLC brands**
+- Added `Brand.authplusTrigger(id).businessContactEmail(email).update()` to start Auth+ for a brand, and `Brand.authplusResender(id).update()` to resend the PIN email
+- Added `getAuthplusStatus()` and `getBusinessContactEmail()` to brands in List responses, and to `getBrand()` in Get responses
+- Added optional `authplusStatus` filter to `Brand.lister()`
+
 ## [5.51.1](https://github.com/plivo/plivo-java/tree/v5.51.1) (2026-11-19)
 **Fix - V3 signature validation for WebSocket URLs**
 - `validateSignatureV3` and `computeSignatureV3` now accept `ws://` and `wss://` URLs, so the signature sent on audio stream WebSocket connections can be validated
