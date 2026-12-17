@@ -1,6 +1,6 @@
 # Change Log
 
-## [5.52.0](https://github.com/plivo/plivo-java/tree/v5.52.0) (2026-12-16)
+## [5.52.0](https://github.com/plivo/plivo-java/tree/v5.52.0) (2026-12-17)
 **Feature - Auth+ for 10DLC brands**
 - Added `Brand.authplusTrigger(id).businessContactEmail(email).update()` to start Auth+ for a brand, and `Brand.authplusResender(id).update()` to resend the PIN email
 - Added `getAuthplusStatus()` and `getBusinessContactEmail()` to brands in List responses, and to `getBrand()` in Get responses
